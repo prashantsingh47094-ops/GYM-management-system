@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone | Gym Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">F</span><div>FIT<span>ZONE</span><small>GYM MANAGEMENT</small></div></div>
+    <nav>
+      <a class="nav-link active" href="#dashboard" data-page="dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav-link" href="#members" data-page="members">♙ <span>Members</span></a>
+      <a class="nav-link" href="#plans" data-page="plans">▤ <span>Membership Plans</span></a>
+      <a class="nav-link" href="#attendance" data-page="attendance">✓ <span>Attendance</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="avatar">FZ</div><div><b>Admin Panel</b><small>FitZone Fitness Club</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">FITNESS CLUB / ADMIN</p><h1 id="page-title">Dashboard</h1></div>
+      <div class="top-actions"><span class="today" id="today"></span><div class="admin-pill"><span class="online"></span> Administrator</div></div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="welcome"><div><p class="eyebrow light">YOUR GYM AT A GLANCE</p><h2>Build strength.<br>Track progress.</h2><p>Manage your members and keep your fitness club running smoothly.</p></div><div class="welcome-art">FIT<br><b>ZONE</b><span>STRONGER EVERY DAY</span></div></div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-icon purple">♙</div><p>Total Members</p><strong id="total-members">0</strong><small>Registered members</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><p>Present Today</p><strong id="present-today">0</strong><small>Attendance marked today</small></article>
+        <article class="stat-card"><div class="stat-icon orange">▤</div><p>Active Plans</p><strong id="active-plans">0</strong><small>Available membership plans</small></article>
+        <article class="stat-card"><div class="stat-icon blue">₹</div><p>Monthly Revenue</p><strong id="monthly-revenue">₹0</strong><small>Based on active members</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Recent Members</h3><p>Latest registrations at your gym</p></div><button class="text-button" data-go="members">View all →</button></div><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>PHONE</th><th>PLAN</th><th>STATUS</th></tr></thead><tbody id="recent-members"></tbody></table></div></article>
+        <article class="panel quick-panel"><div class="panel-heading"><div><h3>Quick Actions</h3><p>Common admin tasks</p></div></div><button class="quick-action" data-go="members"><span>＋</span><div><b>Add new member</b><small>Register a gym member</small></div>→</button><button class="quick-action" data-go="attendance"><span>✓</span><div><b>Mark attendance</b><small>Record today's visit</small></div>→</button><button class="quick-action" data-go="plans"><span>▤</span><div><b>View membership plans</b><small>Check available packages</small></div>→</button></article>
+      </div>
+    </section>
+
+    <section class="page" id="members">
+      <div class="section-toolbar"><div><h2>Member Management</h2><p>Add, search and manage gym members.</p></div><button class="primary-btn" id="open-member-modal">＋ Add Member</button></div>
+      <div class="panel"><div class="table-tools"><input id="member-search" type="search" placeholder="Search by name, email or phone..."><span id="member-count">0 members</span></div><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>PHONE</th><th>JOIN DATE</th><th>PLAN</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="members-table"></tbody></table></div><div class="empty-state" id="members-empty" hidden>No members found. Add your first member to get started.</div></div>
+    </section>
+
+    <section class="page" id="plans">
+      <div class="section-toolbar"><div><h2>Membership Plans</h2><p>Choose a plan that fits your fitness goals.</p></div></div>
+      <div class="plans-grid" id="plans-grid"></div>
+    </section>
+
+    <section class="page" id="attendance">
+      <div class="section-toolbar"><div><h2>Attendance Register</h2><p>Mark and review member attendance.</p></div><span class="date-chip" id="attendance-date"></span></div>
+      <div class="panel"><div class="table-tools"><input id="attendance-search" type="search" placeholder="Search members..."><span id="attendance-count">0 present today</span></div><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>MEMBERSHIP</th><th>TODAY'S STATUS</th><th>ACTION</th></tr></thead><tbody id="attendance-table"></tbody></table></div><div class="empty-state" id="attendance-empty" hidden>No members registered yet.</div></div>
+    </section>
+    <footer>© 2026 FitZone Gym Management System <span>Made for a stronger community.</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="member-modal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head"><div><p class="eyebrow">MEMBER REGISTRATION</p><h2>Add New Member</h2></div><button class="close-btn" id="close-modal" aria-label="Close">×</button></div>
+      <form id="member-form">
+        <label>Full Name<input name="name" required placeholder="Enter member name"></label>
+        <div class="form-row"><label>Email Address<input name="email" type="email" required placeholder="name@example.com"></label><label>Phone Number<input name="phone" type="tel" required pattern="[0-9+() -]{8,}" placeholder="Enter phone number"></label></div>
+        <div class="form-row"><label>Membership Plan<select name="plan" id="member-plan" required></select></label><label>Join Date<input name="joinDate" type="date" required></label></div>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-modal">Cancel</button><button class="primary-btn" type="submit">Save Member</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
