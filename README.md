@@ -1,18 +1,5 @@
 # 💪 FITZONE – GYM MANAGEMENT SYSTEM
 
-<p align="center">
-  **A Smart and Simple Gym Management Web Application**
-</p>
-
-<p align="center">
-  ![College Project](https://img.shields.io/badge/Project-College%20Project-blue?style=for-the-badge)
-  ![HTML5](https://img.shields.io/badge/HTML-5-orange?style=for-the-badge&logo=html5)
-  ![CSS3](https://img.shields.io/badge/CSS-3-blue?style=for-the-badge&logo=css3)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow?style=for-the-badge&logo=javascript)
-</p>
-
----
-
 ## 📌 About The Project
 
 **FitZone – Gym Management System** is a web-based application developed to manage basic gym activities in a simple and organized way.
